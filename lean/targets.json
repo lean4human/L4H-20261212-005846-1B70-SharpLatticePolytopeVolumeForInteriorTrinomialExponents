@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-005846-1B70-SharpLatticePolytopeVolumeForInteriorTrinomialExponents",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each fixed triple $(b,k,\\ell)$ in the range below, determine the largest normalized volume among lattice polytopes with Ehrhart numerator\n$$\nh_P^\\ast(t)=1+a t^k+b t^\\ell\n$$\nThe dimension and the positive middle coefficient may vary. Give an explicit value or a rule that determines it from $b,k,\\ell$, prove the upper bound, and show that it is attained whenever the family is nonempty. If a triple admits no such polytope, report that the family is empty. Use $0$ to encode this case in the Lean target.\n\nTheorem One dot One gives the upper bound $(2b+1)(k+\\ell)$. In Remark One dot Four, Tsuchiya leaves the exact bound for $k<\\ell<2k$ undetermined.",
+          "title": "Sharp normalized volume bounds for lattice polytopes with interior trinomial Ehrhart exponents",
+          "value": "Determine the exact maximum normalized volume for each choice of leading coefficient and exponents in the strict range. This would give the sharp replacement for the general dimension-independent bound in that range."
+        },
+        "zh": {
+          "statement": "对下述范围内每组固定的 $(b,k,\\ell)$，求 Ehrhart 分子为\n$$\nh_P^\\ast(t)=1+a t^k+b t^\\ell\n$$\n的格多面体的最大归一化体积。维数和正的中间项系数均可变化。请给出具体值或由 $b,k,\\ell$ 确定该值的规则，证明它是上界，并证明只要该族非空就能取到该值。若某组参数下没有满足条件的格多面体，请指出该族为空。Lean 目标用 $0$ 表示这种情形。\n\n论文定理一点一给出上界 $(2b+1)(k+\\ell)$。Tsuchiya 在注记一点四中指出，严格范围 $k<\\ell<2k$ 内的精确上界仍待确定。",
+          "title": "三项式 Ehrhart 分子严格指数范围内的格多面体最优归一化体积界",
+          "value": "针对严格指数范围内的每组最高次项系数和指数确定最大归一化体积，从而给出这一范围内与维数无关的精确上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Akiyoshi Tsuchiya"
+        ],
+        "locator": "Remark One dot Four on page two, the final sentence.",
+        "path": "README.md",
+        "prior_credit": "Akiyoshi Tsuchiya proved the general upper bound in Theorem One dot One, part two, and a further bound under an additional hypothesis in Remark Four dot Four. He identified the exact bound in the strict exponent range as undetermined in Remark One dot Four.",
+        "revision": "19660bc84abf1eab7ac1611e7920d60566f94586",
+        "sha256": "45162321793b0ac30924da0b286d7e5ee8160518cacab3722e8cdeb07626ebc1"
+      },
+      "state": "preparing",
+      "target_digest": "d7f5388d07fc6396578c92f17d73326167cdc389e4e83e0710d1be5e0be3825f"
+    }
+  }
 }
