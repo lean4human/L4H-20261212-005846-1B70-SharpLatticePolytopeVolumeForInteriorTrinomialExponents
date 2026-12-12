@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each fixed triple $(b,k,\\ell)$ in the range below, determine the largest normalized volume among lattice polytopes with Ehrhart numerator",
+      "id": "fixed-parameters",
+      "lean_fragment": "  ∃ optimum : ℕ → ℕ → ℕ → ℕ,\n    ∀ b k ell : ℕ, 1 ≤ b → 1 ≤ k → k < ell → ell < 2 * k →\n      let bound := optimum b k ell",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $b,k,\\ell$ be integers with $b\\ge 1$ and $1\\le k<\\ell<2k$. Vary the integer $a\\ge 1$ and all full-dimensional lattice polytopes $P\\subseteq\\mathbb R^d$ in every dimension $d$ with the indicated numerator. The defining Ehrhart series is",
+      "id": "eligible-polytopes",
+      "lean_fragment": "  let realizes (b k ell value : ℕ) : Prop :=\n    ∃ (d a : ℕ) (vertices : Finset (Fin d → ℤ)),\n      let points : Set (Fin d → ℝ) :=\n        Set.image (fun x : Fin d → ℤ => fun i => (x i : ℝ)) (vertices : Set (Fin d → ℤ))\n      let polytope := convexHull ℝ points\n      let ehrhart : PowerSeries ℤ :=\n        PowerSeries.mk fun j : ℕ =>\n          (Nat.card {x : Fin d → ℤ //\n            (fun i => (x i : ℝ)) ∈\n              Set.image (fun y : Fin d → ℝ => (j : ℝ) • y) polytope} : ℤ)\n      1 ≤ a ∧ affineSpan ℝ points = ⊤ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each fixed triple $(b,k,\\ell)$ in the range below, determine the largest normalized volume among lattice polytopes with Ehrhart numerator\n$$\nh_P^\\ast(t)=1+a t^k+b t^\\ell\n$$",
+      "id": "ehrhart-numerator",
+      "lean_fragment": "      let ehrhart : PowerSeries ℤ :=\n        PowerSeries.mk fun j : ℕ =>\n          (Nat.card {x : Fin d → ℤ //\n            (fun i => (x i : ℝ)) ∈\n              Set.image (fun y : Fin d → ℝ => (j : ℝ) • y) polytope} : ℤ)\n      1 ≤ a ∧ affineSpan ℝ points = ⊤ ∧\n        (1 - t) ^ (d + 1) * ehrhart =\n          1 + PowerSeries.C (a : ℤ) * t ^ k + PowerSeries.C (b : ℤ) * t ^ ell ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The normalized volume is $d!$ times Euclidean volume, equivalently $h_P^\\ast(1)=1+a+b$.",
+      "id": "normalized-volume",
+      "lean_fragment": "          1 + PowerSeries.C (a : ℤ) * t ^ k + PowerSeries.C (b : ℤ) * t ^ ell ∧\n        value = 1 + a + b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The dimension and the positive middle coefficient may vary. Give an explicit value or a rule that determines it from $b,k,\\ell$, prove the upper bound, and show that it is attained whenever the family is nonempty. If a triple admits no such polytope, report that the family is empty. Use $0$ to encode this case in the Lean target.",
+      "id": "sharp-bound",
+      "lean_fragment": "  ∃ optimum : ℕ → ℕ → ℕ → ℕ,\n    ∀ b k ell : ℕ, 1 ≤ b → 1 ≤ k → k < ell → ell < 2 * k →\n      let bound := optimum b k ell\n      (∀ value : ℕ, realizes b k ell value → value ≤ bound) ∧\n        (bound = 0 ∨ realizes b k ell bound)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The dimension and the positive middle coefficient may vary. Give an explicit value or a rule that determines it from $b,k,\\ell$, prove the upper bound, and show that it is attained whenever the family is nonempty. If a triple admits no such polytope, report that the family is empty. Use $0$ to encode this case in the Lean target.",
+      "id": "empty-family",
+      "lean_fragment": "      1 ≤ a ∧ affineSpan ℝ points = ⊤ ∧\n        (1 - t) ^ (d + 1) * ehrhart =\n          1 + PowerSeries.C (a : ℤ) * t ^ k + PowerSeries.C (b : ℤ) * t ^ ell ∧\n        value = 1 + a + b\n  ∃ optimum : ℕ → ℕ → ℕ → ℕ,\n    ∀ b k ell : ℕ, 1 ≤ b → 1 ≤ k → k < ell → ell < 2 * k →\n      let bound := optimum b k ell\n      (∀ value : ℕ, realizes b k ell value → value ≤ bound) ∧\n        (bound = 0 ∨ realizes b k ell bound)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-19660bc84abf1eab7ac1611e7920d60566f94586",
+  "reading": {
+    "en": {
+      "contribution": "An answer gives an explicit value or a determining rule for every admissible triple. It proves a matching upper bound and attainment for each nonempty family and identifies the empty families. The Lean proposition states the conditions that a candidate optimum must satisfy.",
+      "credit": "Akiyoshi Tsuchiya identified the open strict exponent case in the final sentence of Remark One dot Four. His Theorem One dot One gives the general upper bound, and Remark Four dot Four gives a further upper bound under an additional hypothesis.",
+      "motivation": "Tsuchiya gives a dimension independent volume bound for lattice polytopes with a trinomial Ehrhart numerator. When the larger positive exponent lies strictly between the smaller exponent and its double, the exact maximum is still to be determined for each fixed leading coefficient and pair of exponents.",
+      "statement": "For each fixed triple $(b,k,\\ell)$ in the range below, determine the largest normalized volume among lattice polytopes with Ehrhart numerator\n$$\nh_P^\\ast(t)=1+a t^k+b t^\\ell\n$$\nThe dimension and the positive middle coefficient may vary. Give an explicit value or a rule that determines it from $b,k,\\ell$, prove the upper bound, and show that it is attained whenever the family is nonempty. If a triple admits no such polytope, report that the family is empty. Use $0$ to encode this case in the Lean target.\n\nTheorem One dot One gives the upper bound $(2b+1)(k+\\ell)$. In Remark One dot Four, Tsuchiya leaves the exact bound for $k<\\ell<2k$ undetermined.",
+      "title": "Sharp normalized volume bounds for lattice polytopes with interior trinomial Ehrhart exponents"
+    },
+    "zh": {
+      "contribution": "解答应为每组允许参数给出具体值或确定规则，证明该值是上界，并在可行族非空时证明存在取等的格多面体。空族也应判明。Lean 命题陈述候选最优值须满足的条件。",
+      "credit": "Akiyoshi Tsuchiya 在注记一点四末句指出严格指数范围内的最优界尚未确定。他在定理一点一的第二部分证明一般上界，在注记四点四中证明附加条件下的另一个上界。",
+      "motivation": "Akiyoshi Tsuchiya 给出了适用于三项式 Ehrhart 分子的归一化体积上界。较大正指数严格介于较小正指数及其两倍之间时，给定最高次项系数和两个指数后的精确最大值仍待确定。",
+      "statement": "对下述范围内每组固定的 $(b,k,\\ell)$，求 Ehrhart 分子为\n$$\nh_P^\\ast(t)=1+a t^k+b t^\\ell\n$$\n的格多面体的最大归一化体积。维数和正的中间项系数均可变化。请给出具体值或由 $b,k,\\ell$ 确定该值的规则，证明它是上界，并证明只要该族非空就能取到该值。若某组参数下没有满足条件的格多面体，请指出该族为空。Lean 目标用 $0$ 表示这种情形。\n\n论文定理一点一给出上界 $(2b+1)(k+\\ell)$。Tsuchiya 在注记一点四中指出，严格范围 $k<\\ell<2k$ 内的精确上界仍待确定。",
+      "title": "三项式 Ehrhart 分子严格指数范围内的格多面体最优归一化体积界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-005846-1B70-SharpLatticePolytopeVolumeForInteriorTrinomialExponents",
+  "review_scope": {
+    "boundary_cases": "The strict inequalities exclude the boundary at twice the smaller exponent and leave no admissible larger exponent when the smaller exponent is one. A leading coefficient of one is allowed. A zero reported optimum characterizes emptiness.",
+    "correspondence": {
+      "conclusion": "Every realized volume is bounded by the candidate value. A positive candidate value must be realized, and a zero candidate represents an empty family because realized volumes are positive.",
+      "correspondence": "The displayed series identity becomes multiplication by the denominator, which has constant term one. The exact trinomial then evaluates at one to the natural number recorded as volume.",
+      "definitions": "A full dimensional polytope is the convex hull of finitely many integral vectors. Each Ehrhart coefficient counts integral points in a nonnegative integral dilation. Evaluation of the Ehrhart numerator at one gives the normalized volume.",
+      "hypotheses": "The leading and middle coefficients are positive integers. The smaller positive exponent is at least one, and the larger exponent is strictly between it and its double. Dimension and middle coefficient vary within each family.",
+      "reviewer": "site-review-LpsWW3JSAoNqdZjPYsxVdxXzpXcR3pkWgq7n3v-GyMg",
+      "scope": "The manuscript requires the actual value or a determining rule. Lean records an existential candidate together with its upper bound and attainment specification. Classical existence follows from the bound in the paper and leaves the explicit determination requested in the manuscript outstanding.",
+      "source_statement": "The strict exponent branch in the final sentence of Remark One dot Four asks for the optimal normalized volume bound in the range of Theorem One dot One. The manuscript reads this pointwise in the three parameters that control that theorem’s bound."
+    },
+    "dependencies": "The Lean proposition imports Mathlib for convex hulls, affine span, integer cardinalities, and formal power series. The first page of the paper identifies the numerator evaluation with normalized volume. The later uniform bound concerns the excluded boundary.",
+    "domains": "The parameters and dimensions are natural numbers in Lean, with explicit lower bounds on the positive parameters. Coordinates lie in integer and real vectors indexed by the chosen dimension.",
+    "nonvacuity": "In dimension four, the origin, the first three standard basis vectors, and the vector with entries two, two, two, three form a simplex whose finite group has heights zero, two, and three. This exhibits the triple with leading coefficient one and exponents two and three.",
+    "preparer": "site-publication-19660bc84abf1eab7ac1611e7920d60566f94586",
+    "reviewer": "site-review-LpsWW3JSAoNqdZjPYsxVdxXzpXcR3pkWgq7n3v-GyMg",
+    "source_sha256": "45162321793b0ac30924da0b286d7e5ee8160518cacab3722e8cdeb07626ebc1",
+    "target_digest": "d7f5388d07fc6396578c92f17d73326167cdc389e4e83e0710d1be5e0be3825f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Akiyoshi Tsuchiya"
+    ],
+    "locator": "Remark One dot Four on page two, the final sentence.",
+    "path": "README.md",
+    "prior_credit": "Akiyoshi Tsuchiya proved the general upper bound in Theorem One dot One, part two, and a further bound under an additional hypothesis in Remark Four dot Four. He identified the exact bound in the strict exponent range as undetermined in Remark One dot Four.",
+    "revision": "19660bc84abf1eab7ac1611e7920d60566f94586",
+    "sha256": "45162321793b0ac30924da0b286d7e5ee8160518cacab3722e8cdeb07626ebc1"
+  },
+  "source_digest": "45162321793b0ac30924da0b286d7e5ee8160518cacab3722e8cdeb07626ebc1",
+  "sources": {
+    "README.md": {
+      "sha256": "45162321793b0ac30924da0b286d7e5ee8160518cacab3722e8cdeb07626ebc1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let t : PowerSeries ℤ := PowerSeries.X\n  let realizes (b k ell value : ℕ) : Prop :=\n    ∃ (d a : ℕ) (vertices : Finset (Fin d → ℤ)),\n      let points : Set (Fin d → ℝ) :=\n        Set.image (fun x : Fin d → ℤ => fun i => (x i : ℝ)) (vertices : Set (Fin d → ℤ))\n      let polytope := convexHull ℝ points\n      let ehrhart : PowerSeries ℤ :=\n        PowerSeries.mk fun j : ℕ =>\n          (Nat.card {x : Fin d → ℤ //\n            (fun i => (x i : ℝ)) ∈\n              Set.image (fun y : Fin d → ℝ => (j : ℝ) • y) polytope} : ℤ)\n      1 ≤ a ∧ affineSpan ℝ points = ⊤ ∧\n        (1 - t) ^ (d + 1) * ehrhart =\n          1 + PowerSeries.C (a : ℤ) * t ^ k + PowerSeries.C (b : ℤ) * t ^ ell ∧\n        value = 1 + a + b\n  ∃ optimum : ℕ → ℕ → ℕ → ℕ,\n    ∀ b k ell : ℕ, 1 ≤ b → 1 ≤ k → k < ell → ell < 2 * k →\n      let bound := optimum b k ell\n      (∀ value : ℕ, realizes b k ell value → value ≤ bound) ∧\n        (bound = 0 ∨ realizes b k ell bound)\n",
+    "state": "preparing",
+    "target_digest": "d7f5388d07fc6396578c92f17d73326167cdc389e4e83e0710d1be5e0be3825f"
+  },
+  "target_id": "proposition"
+}
