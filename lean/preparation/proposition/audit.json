@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "There is no admissible larger exponent when the smaller exponent is one. The strict upper inequality excludes the doubling case.",
+      "clause": "fixed-parameters",
+      "conclusion": "For each admissible triple the function gives the candidate normalized volume from which both the universal inequality and the attainment condition are read.",
+      "definitions": "The leading coefficient is the coefficient at the larger of the two positive exponents of the complete Ehrhart numerator.",
+      "dependencies": "The parameter ranges are those on page one narrowed by the first branch of Remark One dot Four on page two.",
+      "hypotheses": "The positive lower bound on the leading coefficient and the three exponent inequalities exactly implement the strict branch of the range in the manuscript.",
+      "nonvacuity": "The triple with leading coefficient one and exponents two and three belongs to the range, and a four dimensional simplex realizes it.",
+      "quantifiers": "A single function provides a candidate for each admissible triple. The universal quantifier fixes the leading coefficient and both exponents before the upper bound ranges over realized volumes.",
+      "scope_and_credit": "The source is Akiyoshi Tsuchiya’s first branch of Remark One dot Four. Question Four dot Six fixes the larger exponent at twice the smaller one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Redundant lattice generators do not change the hull or its affine span. A zero dimensional lattice point has constant numerator and fails the positive exponent hypothesis.",
+      "clause": "eligible-polytopes",
+      "conclusion": "A realized volume comes from an actual eligible lattice polytope. Conversely, the integral vertices of any such polytope supply the finite generating set.",
+      "definitions": "The real image of a finite set of integral vectors generates the convex hull. Its top affine span means that this lattice polytope is full dimensional in the chosen real coordinate space.",
+      "dependencies": "The model uses finite sets, coordinatewise integer inclusion, real convex hulls, and affine span. Full dimension lets the volume normalization use the same lattice rank.",
+      "hypotheses": "The middle coefficient is at least one. The ambient lattice has rank equal to the dimension, and the full span requirement matches the dimension used in the Ehrhart denominator.",
+      "nonvacuity": "The origin, first three standard basis vectors, and the integral vector with entries two, two, two, three affinely span real four space.",
+      "quantifiers": "Dimension, middle coefficient, and a finite integral generating set are existential inside realizability. The upper bound therefore tests all volumes obtained by varying these choices.",
+      "scope_and_credit": "The domain follows Tsuchiya’s opening paragraph. The source later observes that eligible polytopes in this strict range are simplices, which is a consequence of the numerator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dilation zero the image of a nonempty hull is the origin and contributes one lattice point. The distinct exponent constraints keep the two positive terms separate.",
+      "clause": "ehrhart-numerator",
+      "conclusion": "The equality specifies the constant term and the two positive degree terms and forces every other numerator coefficient to vanish.",
+      "definitions": "Each coefficient is the integer cardinality of integral vectors in the scalar image of the polytope. Multiplication by the displayed denominator gives the Ehrhart numerator.",
+      "dependencies": "In the integer power series ring the denominator has constant term one and is invertible, so multiplication by it is equivalent to the stated quotient identity.",
+      "hypotheses": "The dilation variable is natural and the distinct positive exponents have positive coefficients in the full trinomial identity.",
+      "nonvacuity": "The lattice point set in each dilation is finite because a finite convex hull and each of its dilations are bounded. The simplex example supplies an instance of the full identity.",
+      "quantifiers": "The series is formed from the counts for all nonnegative dilation indices. For each eligible polytope, the equality is an equality of the complete series.",
+      "scope_and_credit": "The opening paragraph and Theorem One dot One define the series and the trinomial in Tsuchiya’s paper. The volume estimate is background to this identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both coefficients are positive, so a realized normalized volume is at least three. This makes zero available for the empty family convention.",
+      "clause": "normalized-volume",
+      "conclusion": "The equality to the natural number one plus the two coefficients evaluates the normalized volume of every eligible polytope.",
+      "definitions": "The paper identifies normalized volume with the Ehrhart numerator evaluated at one. The specified trinomial evaluates there to one plus the two coefficients.",
+      "dependencies": "The geometric interpretation uses the Ehrhart volume fact in the opening paragraph. Lean uses its exact integer expression to specify realizability.",
+      "hypotheses": "The complete Ehrhart numerator identity and full dimensionality justify the evaluation formula with the factorial of the selected dimension.",
+      "nonvacuity": "The four dimensional example with both coefficients equal to one has normalized volume three, consistent with the absolute vertex determinant.",
+      "quantifiers": "Each polytope and middle coefficient in the realizability predicate determine the value used in the bound and in the attaining witness.",
+      "scope_and_credit": "The volume identity is credited to Tsuchiya’s stated Ehrhart convention on page one. The sharp bound remains the strict range question on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the family is nonempty its positive realized values rule out a zero bound. A realizing witness for the bound supplies equality.",
+      "clause": "sharp-bound",
+      "conclusion": "Lean states the upper bound and attainment property for an existential candidate. The manuscript additionally asks the solver to give an explicit value or a determination rule.",
+      "definitions": "The upper bound and equality attained by a feasible volume together define the unique maximum in a nonempty family.",
+      "dependencies": "Theorem One dot One ensures existence of the extremum in a nonempty family. Existence obtained by taking the maximum of the bounded set leaves the requested explicit value open.",
+      "hypotheses": "Strict separation of the two exponents and positivity of the coefficients remain in force for both the universal comparison and the attaining object.",
+      "nonvacuity": "Tsuchiya’s dimension independent bound restricts realized volumes for a fixed triple to a finite set of natural numbers. The simplex example exhibits one nonempty family.",
+      "quantifiers": "For every fixed admissible triple the bound is universal over realized volumes. A positive bound is also realized by a polytope in the same family.",
+      "scope_and_credit": "Remark One dot Four leaves the exact strict range bound undetermined. The partial estimates in Theorem One dot One and Remark Four dot Four are credited to Tsuchiya.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty case needs no attaining witness. Invalid parameter triples lie outside the guarded assertion and impose no constraints on the candidate function.",
+      "clause": "empty-family",
+      "conclusion": "If the candidate equals zero, the universal bound precludes every realized volume. If the family is empty, the disjunction forces the candidate to equal zero.",
+      "definitions": "The manuscript uses a zero value for an empty family and the natural number volume of an attaining object for a nonempty family.",
+      "dependencies": "The empty convention uses the equality for normalized volume and the shape of the upper bound and attainment conditions already present in the frozen target.",
+      "hypotheses": "The candidate is natural and any eligible volume is positive, by the explicit formula and the positive lower bounds on both coefficients.",
+      "nonvacuity": "The simplex example supplies a triple where the empty branch cannot apply. The proposition still covers any admissible triple whose family is empty.",
+      "quantifiers": "The same rule assigning a candidate to each admissible triple covers the case where the set of realized volumes is empty.",
+      "scope_and_credit": "Zero is the manuscript’s convention for representing absence of admissible polytopes. The underlying strict exponent extremum is Tsuchiya’s question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2b7db51c91bb7222970907d4433db3224bda47b32d8bd3ed007a9602d28e4d3e",
+  "repository": "lean4human/L4H-20261212-005846-1B70-SharpLatticePolytopeVolumeForInteriorTrinomialExponents",
+  "reviewer_operation": "site-review-LpsWW3JSAoNqdZjPYsxVdxXzpXcR3pkWgq7n3v-GyMg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Tsuchiya’s opening paragraph and Theorem One dot One give the full trinomial identity, coefficient ranges, Ehrhart series, and normalized volume. The final sentence of Remark One dot Four specifies the strict exponent branch and leaves the optimal bound undetermined. The manuscript keeps the three bound parameters fixed while varying the dimension and the middle coefficient, and requires a value or determining rule, an upper bound, attainment when feasible, and explicit treatment of emptiness. The natural-valued Lean candidate is verified against these extremum conditions. Existence alone follows from the general bound, so an actual determining rule or value remains an obligation of the mathematical answer. The boundary extremum, the extremum at fixed leading coefficient with varying exponent, and the uniform linear bound concern other recorded questions.",
+  "source_digest": "45162321793b0ac30924da0b286d7e5ee8160518cacab3722e8cdeb07626ebc1",
+  "target_id": "proposition"
+}
