@@ -24,6 +24,30 @@
           "value": "针对严格指数范围内的每组最高次项系数和指数确定最大归一化体积，从而给出这一范围内与维数无关的精确上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict inequalities exclude the boundary at twice the smaller exponent and leave no admissible larger exponent when the smaller exponent is one. A leading coefficient of one is allowed. A zero reported optimum characterizes emptiness.",
+        "correspondence": {
+          "conclusion": "Every realized volume is bounded by the candidate value. A positive candidate value must be realized, and a zero candidate represents an empty family because realized volumes are positive.",
+          "correspondence": "The displayed series identity becomes multiplication by the denominator, which has constant term one. The exact trinomial then evaluates at one to the natural number recorded as volume.",
+          "definitions": "A full dimensional polytope is the convex hull of finitely many integral vectors. Each Ehrhart coefficient counts integral points in a nonnegative integral dilation. Evaluation of the Ehrhart numerator at one gives the normalized volume.",
+          "hypotheses": "The leading and middle coefficients are positive integers. The smaller positive exponent is at least one, and the larger exponent is strictly between it and its double. Dimension and middle coefficient vary within each family.",
+          "reviewer": "site-review-LpsWW3JSAoNqdZjPYsxVdxXzpXcR3pkWgq7n3v-GyMg",
+          "scope": "The manuscript requires the actual value or a determining rule. Lean records an existential candidate together with its upper bound and attainment specification. Classical existence follows from the bound in the paper and leaves the explicit determination requested in the manuscript outstanding.",
+          "source_statement": "The strict exponent branch in the final sentence of Remark One dot Four asks for the optimal normalized volume bound in the range of Theorem One dot One. The manuscript reads this pointwise in the three parameters that control that theorem’s bound."
+        },
+        "dependencies": "The Lean proposition imports Mathlib for convex hulls, affine span, integer cardinalities, and formal power series. The first page of the paper identifies the numerator evaluation with normalized volume. The later uniform bound concerns the excluded boundary.",
+        "domains": "The parameters and dimensions are natural numbers in Lean, with explicit lower bounds on the positive parameters. Coordinates lie in integer and real vectors indexed by the chosen dimension.",
+        "evidence": {
+          "audit_sha256": "0fd3b558ea2a28a424db5d78f054150310809e0185f43aef9aee711e76dacb1b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2b7db51c91bb7222970907d4433db3224bda47b32d8bd3ed007a9602d28e4d3e"
+        },
+        "nonvacuity": "In dimension four, the origin, the first three standard basis vectors, and the vector with entries two, two, two, three form a simplex whose finite group has heights zero, two, and three. This exhibits the triple with leading coefficient one and exponents two and three.",
+        "preparer": "site-publication-19660bc84abf1eab7ac1611e7920d60566f94586",
+        "reviewer": "site-review-LpsWW3JSAoNqdZjPYsxVdxXzpXcR3pkWgq7n3v-GyMg",
+        "source_sha256": "45162321793b0ac30924da0b286d7e5ee8160518cacab3722e8cdeb07626ebc1",
+        "target_digest": "d7f5388d07fc6396578c92f17d73326167cdc389e4e83e0710d1be5e0be3825f"
+      },
       "source": {
         "authors": [
           "Akiyoshi Tsuchiya"
@@ -34,7 +58,7 @@
         "revision": "19660bc84abf1eab7ac1611e7920d60566f94586",
         "sha256": "45162321793b0ac30924da0b286d7e5ee8160518cacab3722e8cdeb07626ebc1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d7f5388d07fc6396578c92f17d73326167cdc389e4e83e0710d1be5e0be3825f"
     }
   }
